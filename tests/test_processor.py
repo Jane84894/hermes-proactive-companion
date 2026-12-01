@@ -2,6 +2,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 from hermes_companion.events import CompanionEvent
 from hermes_companion.budget import BudgetExceeded
@@ -226,7 +227,10 @@ class EventProcessorTests(unittest.TestCase):
                 store, FakeExtractor(error=BudgetExceeded(retry_at)), worker_id="control-worker"
             )
 
-            report = processor.process_once(now=datetime(2026, 10, 17, 8, 1, tzinfo=timezone.utc))
+            now = datetime(2026, 10, 17, 8, 1, tzinfo=timezone.utc)
+            with patch("hermes_companion.controls.datetime", wraps=datetime) as clock:
+                clock.now.side_effect = lambda tz: now.astimezone(tz)
+                report = processor.process_once(now=now)
             state = processor.controls.state("primary-user")
 
             self.assertEqual(report.deferred, 1)

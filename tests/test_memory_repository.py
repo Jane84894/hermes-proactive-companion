@@ -72,6 +72,10 @@ class MemoryRepositoryTests(unittest.TestCase):
             )
             db = store._db
             db.execute(
+                "UPDATE memories SET created_at=? WHERE source_message_id=?",
+                ("2026-10-17 02:00:00", "weixin:search-1"),
+            )
+            db.execute(
                 "INSERT INTO episodes (id,user_id,source_message_id,occurred_at,summary,source,"
                 "confidence,importance) VALUES ('ep-search','primary-user','weixin:search-1',"
                 "'2026-10-17T10:00:00+08:00','ESP32 屏幕调试','weixin',0.9,0.8)"

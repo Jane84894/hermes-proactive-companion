@@ -13,7 +13,7 @@ from hermes_companion.store import EventStore
 
 class CompanionControlTests(unittest.TestCase):
     def test_explicit_stop_and_resume_are_persisted(self):
-        now = datetime(2026, 10, 17, 10, tzinfo=ZoneInfo("Asia/Shanghai"))
+        now = datetime.now(ZoneInfo("Asia/Shanghai")) - timedelta(minutes=2)
         with tempfile.TemporaryDirectory() as tmp, EventStore(
             Path(tmp) / "companion.sqlite3"
         ) as store:
@@ -92,7 +92,7 @@ class CompanionControlTests(unittest.TestCase):
 
     def test_busy_message_blocks_due_shadow_candidate(self):
         zone = ZoneInfo("Asia/Shanghai")
-        now = datetime(2026, 10, 17, 14, 0, tzinfo=zone)
+        now = datetime.now(zone).replace(hour=14, minute=0, second=0, microsecond=0) - timedelta(days=1)
         with tempfile.TemporaryDirectory() as tmp, EventStore(
             Path(tmp) / "companion.sqlite3"
         ) as store:
