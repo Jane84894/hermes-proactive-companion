@@ -1,5 +1,9 @@
 # Hermes Proactive Companion
 
+[Releases](https://github.com/Jane84894/hermes-proactive-companion/releases) · [GitHub Actions](https://github.com/Jane84894/hermes-proactive-companion/actions)
+
+GitHub Actions runs the test suite on Python 3.11 and builds a wheel and source distribution. To install a release, download the wheel and run `python -m pip install /path/to/hermes_proactive_companion-VERSION-py3-none-any.whl`. A pushed `v*` tag publishes the packages with SHA-256 checksums.
+
 A self-hosted companion service that adds context-aware proactive conversation to an existing [Hermes Agent](https://github.com/NousResearch/hermes-agent) installation. Hermes remains responsible for model access and messaging transport; this project adds structured memory, follow-up candidates, social timing rules, and auditable delivery controls.
 
 ## Features
